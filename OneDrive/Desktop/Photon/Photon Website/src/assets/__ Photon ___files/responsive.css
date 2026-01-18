@@ -1,0 +1,269 @@
+﻿
+
+@media (max-width: 1200px) {
+
+
+
+
+
+}
+
+
+@media (max-width: 991px) {
+
+#cssmenu > ul > li > a {
+    padding:25px 10px 25px 10px;
+    font-size: 15px;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+
+
+.pic-inner {
+    width: 300px;
+    height: auto;
+    float: right;
+    margin-left: 30px;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+}
+
+@media (max-width: 768px) {
+
+.header1
+{
+	height:300px;
+}
+
+.carousel-caption {
+    right: 0%;
+    left: 8%;
+    margin: 0;
+    bottom: 5px;
+    width: 270px;
+    text-align: left;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0);
+}
+.carousel-caption .title1 {
+    font-size: 20px;
+    color: #656565;
+    margin-bottom: 10px;
+}
+.carousel-caption .title2 {
+    font-size: 40px;
+    color: #2a2a2a;
+    margin-bottom: 20px;
+    font-weight: bold;
+    line-height: 40px;
+}
+.carousel-caption .title3 {
+    font-size: 15px;
+    color: #656565;
+    margin-bottom: 20px;
+}
+
+.carousel-control span {
+    padding: 18px 0px 23px 0px;
+    border: 2px #e1e1e1 solid;
+    width: 45px;
+    height: 45px;
+    border-radius: 80px;
+}
+.carousel-control span {
+    padding: 11px 0px 23px 0px;
+    border: 2px #e1e1e1 solid;
+    width: 45px;
+    height: 45px;
+    border-radius: 80px;
+}
+.carousel-control span:focus, .carousel-control span:hover {
+    color: #fff;
+    background-color: #4e6fb5;
+    padding: 11px 0px 23px 0px;
+}
+.carousel-control.left {
+    margin-left: 5px;
+}
+.carousel-control.right {
+    right: 5px;
+}
+
+
+.cate ul li {
+    width: 215px;
+}
+.cate ul li img {
+    width: 215px;
+    height: 240px;
+}
+}
+
+
+@media (max-width: 767px) {
+.carousel-caption {
+    display: none;
+}
+
+#cssmenu > ul > li > a {
+    font-size: 15px;
+    padding: 18px 7px 18px 7px;
+}
+.menu-logo
+{
+	text-align:center;
+}
+
+.text-top {
+    text-align: center;
+}
+
+.text-top ul li {
+    display: inline-block;
+    border-left: 0px #d3e2e7 solid;
+    margin: 10px 30px 0 30px;
+    padding: 0;
+}
+
+#cart_mini_form {
+    box-shadow: 6px 8px 30px 0px rgba(0, 0, 0, 0.1);
+    border-top: 1px solid #eee;
+    position: fixed;
+    background: #fff;
+    z-index: 999;
+    left: 0px;
+    top: 0px;
+    min-width: 100%;
+    overflow-y: scroll;
+    height:250px;
+    }
+.cart:hover #cart_mini_form {
+    opacity: 1;
+    visibility: visible;
+    top: 350px;
+    z-index: 9999;
+}
+
+
+#setting_mini_form {
+    box-shadow: 6px 8px 30px 0px rgba(0, 0, 0, 0.1);
+    border-top: 1px solid #eee;
+    position: fixed;
+    background: #fff;
+    z-index: 999;
+    left: 0px;
+    top: 0px;
+    min-width: 100%;
+    }
+.setting:hover #setting_mini_form {
+    opacity: 1;
+    visibility: visible;
+    top: 100px;
+    z-index: 9999;
+}
+
+
+#search_mini_form {
+    box-shadow: 6px 8px 30px 0px rgba(0, 0, 0, 0.1);
+    border-top: 1px solid #eee;
+    position: fixed;
+    background: #fff;
+    z-index: 999;
+    left: 0px;
+    top: 0px;
+    min-width: 100%;
+    }
+    
+.search-switcher:hover #search_mini_form {
+    opacity: 1;
+    visibility: visible;
+    top:125px;
+    z-index:9999;
+}
+
+.reveal-modal {
+    visibility: hidden;
+    top: 100px;
+    left: 0;
+    right: 0;
+    margin: auto;
+    width: 97%;
+}
+.code_apply {
+    width: 100%;}
+
+
+.logo img{
+     margin:auto;
+}
+
+.email {
+    margin-top: 5px;
+}
+.email img{
+     margin:auto;
+}
+.logo-search .form-group {
+    margin-bottom: 0px;
+    margin-top: 5px;
+}
+
+.cart {
+    margin-top: 10px;
+}
+.cart img{
+    display: inline-block;
+}
+
+
+.textright {
+    text-align:  center;
+}
+
+.logo-search {
+    padding-bottom: 0px;
+}
+
+.headline-green {
+    padding: 5px 0 20px 0;
+}
+.headline-gray {
+    padding: 5px 0 20px 0;
+}
+}
+
+@media (max-width: 480px) {
+
+.header1
+{
+	height:200px;
+}
+
+
+.pic-inner {
+    width: 100%;
+    height: auto;
+    float: right;
+    margin-left: 0px;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+.cate ul li {
+    width: 100%;
+    margin: 0 0px;
+}
+.copyright {
+    text-align: center;
+}
+}
+
+
+@media (max-width: 320px) {
+
+.header1
+{
+	height:150px;
+}
+
+}

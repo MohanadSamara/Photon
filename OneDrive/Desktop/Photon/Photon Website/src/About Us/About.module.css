@@ -1,0 +1,209 @@
+/* ===========================
+   PAGE WRAPPER
+   =========================== */
+
+.aboutPage {
+    max-width: 1300px;
+    margin: 40px auto 60px;
+    padding: 0 32px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+/* ===========================
+   TOP TITLES
+   =========================== */
+
+.aboutTitle {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2e3192;          /* blue */
+    margin-bottom: 6px;
+}
+
+.aboutSubtitle {
+    font-size: 22px;
+    font-weight: 600;
+    color: #f7941d;          /* orange */
+    margin-bottom: 16px;
+}
+
+.aboutIntro {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #f7941d;
+    margin-bottom: 28px;
+}
+
+/* ===========================
+   GENERIC SECTION LAYOUT
+   text on left – image on right
+   =========================== */
+
+.sectionWrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    margin: 50px 0;
+}
+
+/* left side (text) */
+.sectionText {
+    flex: 1 1 50%;
+    color: #f7941d;
+}
+
+/* right side (image container) */
+.sectionImage {
+    flex: 1 1 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+    overflow: hidden;        /* stop overflow that causes side scroll */
+}
+
+/* ===========================
+   SECTION HEADINGS
+   =========================== */
+
+.sectionHeading {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2e3192;          /* blue */
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 26px;
+}
+
+/* orange arrow before title */
+.sectionHeading::before {
+    content: "➤";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: #f7941d;
+    font-size: 20px;
+}
+
+/* small paragraph under title */
+.sectionParagraph {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #f7941d;
+    margin-bottom: 12px;
+}
+
+/* ===========================
+   BULLET LISTS
+   =========================== */
+
+.bulletList {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    color: #f7941d;
+    font-size: 14.5px;
+    line-height: 1.9;
+}
+
+.bulletList li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 4px;
+}
+
+/* diamond bullet like original slide */
+.bulletList li::before {
+    content: "❖";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #f7941d;
+    font-size: 10px;
+}
+
+/* ===========================
+   IMAGES (IMPORTANT PART)
+   =========================== */
+
+/* single big image (Supply, Product Range, Main Clients) */
+.mainImage {
+    width: 100%;            /* always fit container width */
+    max-width: 520px;       /* limit width so no horizontal scroll */
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* two images side by side (Design / Install / Commission) */
+.multiImageRow {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    overflow: hidden;       /* prevent overflow */
+    max-width: 520px;
+}
+
+.secondaryImage {
+    width: 50%;
+    height: auto;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* ===========================
+   RESPONSIVE BEHAVIOUR
+   =========================== */
+
+@media (max-width: 900px) {
+    .sectionWrapper {
+        flex-direction: column;
+    }
+
+    .sectionImage {
+        max-width: 100%;
+        margin-top: 16px;
+    }
+
+    .mainImage,
+    .secondaryImage,
+    .multiImageRow {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .multiImageRow {
+        flex-direction: column;
+    }
+
+    .secondaryImage {
+        width: 100%;
+    }
+
+    .aboutTitle,
+    .aboutSubtitle,
+    .aboutIntro {
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .aboutPage {
+        padding: 0 16px;
+        margin-top: 24px;
+    }
+
+    .sectionHeading {
+        font-size: 20px;
+    }
+
+    .sectionParagraph,
+    .bulletList {
+        font-size: 14px;
+    }
+}

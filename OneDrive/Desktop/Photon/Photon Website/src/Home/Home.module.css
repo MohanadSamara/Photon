@@ -1,0 +1,128 @@
+/* ---------- HERO SECTION ---------- */
+
+.homeContainer {
+    padding: 32px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+
+.description {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 24px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mainButton {
+    background-color: #6fa44a;
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    font-size: 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    font-weight: 500;
+}
+
+.mainButton:hover {
+    background-color: #5e8c3e;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+}
+
+
+/* ---------- PRODUCTS SECTION ---------- */
+
+.productsSection {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.productsTitle {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #0f172a;
+}
+
+/* Grid layout */
+.productsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 28px;
+}
+
+/* Each product card */
+.productCard {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: white;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.productCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* Product image */
+.productImage {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 20px;
+}
+
+/* Bottom button bar */
+.productButton {
+    width: 100%;
+    background: #6fa44a;      /* Normal state */
+    color: white;
+    padding: 14px 0;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+}
+
+/* Strong hover color change */
+.productButton:hover {
+    background: #87c6e4d1;      /* Darker green on hover */
+    letter-spacing: 0.5px;    /* Smooth UI effect */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.20);
+}
+
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    .productImage {
+        height: 160px;
+        padding: 15px;
+    }
+
+    .productButton {
+        font-size: 14px;
+        padding: 12px 0;
+    }
+}

@@ -1,0 +1,191 @@
+/* Header.module.css */
+.header {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 0 5%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo i {
+  margin-left: 10px;
+  font-size: 28px;
+}
+
+.navLinks {
+  display: flex;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  padding: 10px 15px;
+  margin: 0 5px;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.navLinks a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.searchBox {
+  position: relative;
+}
+
+.searchBox textarea {
+  width: 180px;
+  height: 40px;
+  padding: 10px 40px 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  transition: all 0.3s ease;
+  resize: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.searchBox textarea:focus {
+  width: 220px;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.searchBox i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+}
+
+.actionBtn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.actionBtn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.currency {
+  color: white;
+  font-size: 14px;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  
+}
+
+.language {
+  color: white;
+  font-weight: bold;
+  padding: 8px 15px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.language:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.mobileMenu {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .navLinks {
+    display: none;
+  }
+  
+  .mobileMenu {
+    display: block;
+  }
+  
+  .navActions {
+    gap: 10px;
+  }
+  
+  .searchBox textarea {
+    width: 150px;
+  }
+  
+  .searchBox textarea:focus {
+    width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .navActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .searchBox {
+    flex-grow: 1;
+    margin: 0 10px;
+  }
+  
+  .searchBox textarea {
+    width: 100%;
+  }
+  
+  .searchBox textarea:focus {
+    width: 100%;
+  }
+}
