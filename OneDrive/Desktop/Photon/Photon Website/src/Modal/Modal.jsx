@@ -1,48 +1,47 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import styles from "./Modal.module.css";
 
-function Modal({ title, items = [], tabs = [], onClose }) {
-  const modalRef = useRef(null);
+export default function Modal({ title, onClose, tabs = [], items = [], children }) {
+  const [activeTab, setActiveTab] = useState(tabs?.[0]?.label || "Select");
 
-  // ✅ if tabs exist, use tabs UI
-  const [activeTab, setActiveTab] = useState(0);
-
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (modalRef.current && !modalRef.current.contains(event.target)) {
-        onClose();
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [onClose]);
-
-  // ✅ Determine mode
-  const hasTabs = Array.isArray(tabs) && tabs.length > 0;
-  const hasItems = Array.isArray(items) && items.length > 0;
+  const activeTabObj = tabs.find((t) => t.label === activeTab);
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.modal} ref={modalRef}>
+    <div
+      className={styles.overlay}
+      onClick={(e) => {
+        // ✅ THIS IS THE MAIN FIX:
+        // prevent click from bubbling to parent modal underneath
+        e.stopPropagation();
+        onClose?.();
+      }}
+    >
+      <div
+        className={styles.modal}
+        onClick={(e) => {
+          // ✅ prevents inside clicks from closing modal
+          e.stopPropagation();
+        }}
+      >
+        {/* Header */}
         <div className={styles.modalHeader}>
           <h3>{title}</h3>
-          <button className={styles.closeBtn} onClick={onClose}>
-            ✕
+          <button className={styles.closeBtn} onClick={onClose} type="button">
+            ×
           </button>
         </div>
 
-        {/* ✅ Tabs (for Contactors) */}
-        {hasTabs && (
+        {/* Tabs */}
+        {tabs.length > 0 && (
           <div className={styles.tabs}>
-            {tabs.map((tab, index) => (
+            {tabs.map((tab) => (
               <button
-                key={index}
+                key={tab.label}
                 type="button"
                 className={`${styles.tabBtn} ${
-                  activeTab === index ? styles.activeTab : ""
+                  tab.label === activeTab ? styles.activeTab : ""
                 }`}
-                onClick={() => setActiveTab(index)}
+                onClick={() => setActiveTab(tab.label)}
               >
                 {tab.label}
               </button>
@@ -50,32 +49,24 @@ function Modal({ title, items = [], tabs = [], onClose }) {
           </div>
         )}
 
-        {/* ✅ Modal body */}
+        {/* Body */}
         <div className={styles.modalBody}>
-          {/* ✅ Contactors Mode */}
-          {hasTabs && <div>{tabs[activeTab]?.content}</div>}
+          {/* If children exist, render them */}
+          {children && <div className={styles.childrenContent}>{children}</div>}
 
-          {/* ✅ CircuitBreakers Mode (your existing functionality) */}
-          {!hasTabs && hasItems && (
+          {/* If tabs exist */}
+          {tabs.length > 0 && activeTabObj?.content}
+
+          {/* Fallback old items rendering if you still use items */}
+          {tabs.length === 0 && !children && items?.length > 0 && (
             <ul className={styles.list}>
               {items.map((item) => (
-                <li key={item.id}>
-                  <span>{item.value}</span>
-                </li>
+                <li key={item.id}>{item.value}</li>
               ))}
             </ul>
-          )}
-
-          {/* fallback */}
-          {!hasTabs && !hasItems && (
-            <div style={{ padding: 10, color: "#6b7280" }}>
-              No content
-            </div>
           )}
         </div>
       </div>
     </div>
   );
 }
-
-export default Modal;

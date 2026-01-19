@@ -1,26 +1,24 @@
 .overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.5);
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   z-index: 999999;
 }
 
-/* ✅ MAKE MODAL FULL SIZE */
 .modal {
   background-color: white;
   border-radius: 16px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 1100px;
+  max-width: 95vw;
 
-  width: 95vw;
-  height: 95vh;
-  max-width: none;
-  max-height: none;
+  /* ✅ allow height auto so options can be shown */
+  height: auto;
+  max-height: 90vh;
 
   overflow: hidden;
   display: flex;
@@ -53,7 +51,6 @@
   color: #374151;
 }
 
-/* ✅ Tabs bar (NEW) */
 .tabs {
   display: flex;
   gap: 10px;
@@ -77,28 +74,14 @@
   border-color: #111827;
 }
 
-/* ✅ BODY TAKES REST OF SPACE + SCROLL */
+/* ✅ body scroll only if modal hits 90vh */
 .modalBody {
-  padding: 20px;
+  padding: 10px;
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
 }
 
-/* optional old list styles (keep if you need) */
-.list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.list li {
-  padding: 10px;
-  cursor: pointer;
-  border-radius: 4px;
-  color: black;
-}
-
-.list li:hover {
-  background-color: #f3f4f6;
+.childrenContent {
+  width: 100%;
 }
