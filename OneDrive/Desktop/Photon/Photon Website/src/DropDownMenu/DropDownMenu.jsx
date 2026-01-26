@@ -1,64 +1,70 @@
-import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import styles from './DropDownMenu.module.css';
+import { useState, useRef, useEffect } from "react";
+import styles from "./DropDownMenu.module.css";
 
-function Dropdown({ tile, item = [], multiSelect = false, isOpen = null, onSelect }) {
-    const [internalOpen, setInternalOpen] = useState(false);
-    const [selection, setSelection] = useState([]);
-    const dropdownRef = useRef(null);
+function Dropdown({ tile, items, onSubSelect, onSelect, onClose, closeOnSelect = true, forceClose }) {
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
-    // Use external isOpen if provided, otherwise use internal state
-    const open = isOpen !== null ? isOpen : internalOpen;
-
-    const toggle = () => {
-        if (isOpen !== null) {
-            // If isOpen is controlled externally, don't toggle internally
-            return;
-        }
-        setInternalOpen(!internalOpen);
-    };
-
-    function handleClick(item) {
-        // For navigation, we use Link, so no need for handleClick
+  useEffect(() => {
+    if (forceClose > 0) {
+      setOpen(false);
     }
+  }, [forceClose]);
 
-    useEffect(() => {
-        function handleClickOutside(event) {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-                setOpen(false);
-            }
-        }
+  useEffect(() => {
+    const close = (e) => {
+      // Check if click is outside dropdown AND outside the submenu element
+      const subMenu = document.querySelector('[data-submenu="true"]');
+      const isInsideDropdown = dropdownRef.current && dropdownRef.current.contains(e.target);
+      const isInsideSubMenu = subMenu && subMenu.contains(e.target);
 
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, []);
+      if (!isInsideDropdown && !isInsideSubMenu) {
+        setOpen(false);
+        if (onClose) onClose();
+      }
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [onClose]);
 
-    return (
-        <div className={styles.dropdown} ref={dropdownRef}>
-            <button className={styles.toggle} tabIndex={0} role="button" onKeyPress={() => toggle(!open)} onClick={toggle}>
-                <p>{tile}</p>
-                <span>{open ? '▲' : '▼'}</span>
-            </button>
-            {
-                open &&(
-                    <ul className={styles.list}>
-                        {item.map(item => (
-                            <li key={item.id}>
-                                {item.path ? (
-                                    <Link to={item.path} onClick={() => setInternalOpen(false)}>
-                                        <span>{item.value}</span>
-                                    </Link>
-                                ) : (
-                                    <span onClick={() => setInternalOpen(false)}>{item.value}</span>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                )
-            }
-        </div>
-    )
+  return (
+    <div className={styles.dropdown} ref={dropdownRef}>
+      <button className={styles.toggle} onClick={() => { const newOpen = !open; setOpen(newOpen); if (onClose) onClose(); }}>
+        <p>{tile}</p>
+        <span>▼</span>
+      </button>
+
+      {open && (
+        <ul className={styles.list}>
+          {items.map((item) => (
+            <li key={item.id} className={styles.parentItem} onClick={!item.children ? () => { onSelect && onSelect(item); if (closeOnSelect) setOpen(false); } : undefined}>
+              <div className={styles.parentRow}>
+                {item.value}
+                {item.children && <span className={styles.arrow}>▶</span>}
+              </div>
+
+              {item.children && (
+                <ul className={styles.subList}>
+                  {item.children.map((child) => (
+                    <li
+                      key={child.id}
+                      className={styles.subItem}
+                      onClick={() => {
+                        onSubSelect(item, child);
+                      }}
+                    >
+                      {child.label}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
+
 export default Dropdown;
+

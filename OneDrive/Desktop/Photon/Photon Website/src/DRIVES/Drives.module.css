@@ -1,0 +1,36 @@
+/* Wrapper does nothing visually */
+.wrapper {
+  width: 100%;
+}
+
+/* REMOVE the outer box completely */
+.wrapper button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: auto;
+  box-shadow: none;
+}
+
+/* Dropdown list container */
+.wrapper ul {
+  margin-top: 6px;
+  background: #a0b6c7;
+  border-radius: 8px;
+  padding: 4px 0;
+}
+
+/* Items */
+.item {
+  padding: 8px 14px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.active {
+  background: rgba(255, 255, 255, 0.15);
+}

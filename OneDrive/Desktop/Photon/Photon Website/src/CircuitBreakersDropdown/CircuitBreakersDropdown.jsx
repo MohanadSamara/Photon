@@ -97,7 +97,6 @@ function CircuitBreakersDropdown() {
 
     // Reset all subsequent selections
     if (step === 0) {
-      setSelectedType(null);
       setSelectedRating(null);
       setSelectedPoles(null);
       setSelectedICU(null);
@@ -110,7 +109,6 @@ function CircuitBreakersDropdown() {
       setSelectedTripUnit(null);
       setSelectedThermalType(null);
     } else if (step === 1) {
-      setSelectedRating(null);
       setSelectedPoles(null);
       setSelectedICU(null);
       setSelectedAuxContact(null);
@@ -122,7 +120,6 @@ function CircuitBreakersDropdown() {
       setSelectedTripUnit(null);
       setSelectedThermalType(null);
     } else if (step === 2) {
-      setSelectedPoles(null);
       setSelectedICU(null);
       setSelectedAuxContact(null);
       setSelectedShuntVoltage("");
@@ -133,7 +130,6 @@ function CircuitBreakersDropdown() {
       setSelectedTripUnit(null);
       setSelectedThermalType(null);
     } else if (step === 3) {
-      setSelectedICU(null);
       setSelectedAuxContact(null);
       setSelectedShuntVoltage("");
       setSelectedUnderVoltage("");
@@ -143,15 +139,6 @@ function CircuitBreakersDropdown() {
       setSelectedTripUnit(null);
       setSelectedThermalType(null);
     } else if (step === 4) {
-      setSelectedAuxContact(null);
-      setSelectedShuntVoltage("");
-      setSelectedUnderVoltage("");
-      setSelectedEarthLeakage(null);
-      setSelectedHandle(null);
-      setSelectedMounting(null);
-      setSelectedTripUnit(null);
-      setSelectedThermalType(null);
-    } else if (step === 5) {
       setSelectedShuntVoltage("");
       setSelectedUnderVoltage("");
       setSelectedEarthLeakage(null);
@@ -170,19 +157,10 @@ function CircuitBreakersDropdown() {
     }
   }, [selectedShuntVoltage, selectedUnderVoltage]);
 
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   // Render step indicator
   const renderStepIndicator = () => {
-    const totalSteps = selectedType === "MCCB" ? 7 : 6;
+    const totalSteps = selectedType === "MCCB" ? 6 : 5;
     return (
       <div className={styles.stepIndicator}>
         {Array.from({ length: totalSteps }, (_, i) => (
@@ -430,9 +408,9 @@ function CircuitBreakersDropdown() {
   const renderMCCBSpecific = () => {
     if (selectedType !== "MCCB") return null;
 
-    return (
-      <>
-        {/* Mounting Step */}
+    if (currentStep === 4) {
+      // Mounting Step
+      return (
         <div className={`${styles.stepContent} ${styles.fadeIn}`}>
           <h3 className={styles.stepTitle}>MOUNTING</h3>
           <div className={styles.optionCards}>
@@ -448,10 +426,24 @@ function CircuitBreakersDropdown() {
               </div>
             ))}
           </div>
-          
+          <div className={styles.buttonGroup}>
+            <button className={styles.backBtn} onClick={prevStep} type="button">
+              Back
+            </button>
+            <button
+              className={styles.nextBtn}
+              onClick={nextStep}
+              type="button"
+              disabled={!selectedMounting}
+            >
+              Next
+            </button>
+          </div>
         </div>
-
-        {/* Trip Unit Step */}
+      );
+    } else if (currentStep === 5) {
+      // Trip Unit Step
+      return (
         <div className={`${styles.stepContent} ${styles.fadeIn}`}>
           <h3 className={styles.stepTitle}>TRIPUNIT</h3>
           <div className={styles.optionCards}>
@@ -497,7 +489,7 @@ function CircuitBreakersDropdown() {
               Back
             </button>
             <button
-              className={styles.finishBtn}
+              className={styles.nextBtn}
               onClick={nextStep}
               type="button"
               disabled={
@@ -509,8 +501,9 @@ function CircuitBreakersDropdown() {
             </button>
           </div>
         </div>
-      </>
-    );
+      );
+    }
+    return null;
   };
 
   // Render Summary page
@@ -605,54 +598,24 @@ function CircuitBreakersDropdown() {
 
   // Render current step
   const renderCurrentStep = () => {
-    // For MCCB: 0=TYPE, 1=RATING, 2=POLES, 3=ICU, 4=ACCESSORIES, 5=MOUNTING, 6=TRIPUNIT, 7=SUMMARY
-    // For MCB/ACB: 0=TYPE, 1=RATING, 2=POLES, 3=ICU, 4=ACCESSORIES, 5=SUMMARY
-    
+    // For MCCB: 0=RATING, 1=POLES, 2=ICU, 3=ACCESSORIES, 4=MOUNTING, 5=TRIPUNIT, 6=SUMMARY
+    // For MCB/ACB: 0=RATING, 1=POLES, 2=ICU, 3=ACCESSORIES, 4=SUMMARY
+
     const isMCCB = selectedType === "MCCB";
-    const summaryStep = isMCCB ? 7 : 5;
-    
-    // If we're at the summary step but for MCCB, show the summary
+    const summaryStep = isMCCB ? 6 : 4;
+
+    // If we're at the summary step, show the summary
     if (currentStep === summaryStep) {
       return renderSummary();
     }
-    
+
     // If we're beyond accessories for MCCB, show MCCB specific steps
-    if (isMCCB && currentStep > 4) {
+    if (isMCCB && currentStep > 3) {
       return renderMCCBSpecific();
     }
-    
+
     switch (currentStep) {
       case 0:
-        return (
-          <div className={`${styles.stepContent} ${styles.fadeIn}`}>
-            <h3 className={styles.stepTitle}>TYPE</h3>
-            <div className={styles.typeGrid}>
-              {typeOptions.map((option) => (
-                <div
-                  key={option.id}
-                  className={`${styles.typeCard} ${
-                    selectedType === option.value ? styles.selectedType : ""
-                  }`}
-                  onClick={() => setSelectedType(option.value)}
-                >
-                  {option.value}
-                </div>
-              ))}
-            </div>
-            <div className={styles.buttonGroup}>
-              <button
-                className={styles.nextBtn}
-                onClick={nextStep}
-                type="button"
-                disabled={!selectedType}
-              >
-                Next
-              </button>
-            </div>
-          </div>
-        );
-
-      case 1:
         return renderDropdown(
           "RATING",
           ratingOptions[selectedType].map((r) => ({ id: r, value: r })),
@@ -661,7 +624,7 @@ function CircuitBreakersDropdown() {
           "Select Rating..."
         );
 
-      case 2:
+      case 1:
         return renderDropdown(
           "POLES",
           (selectedType === "ACB" ? polesOptions.ACB : polesOptions.MCB_MCCB).map(
@@ -675,7 +638,7 @@ function CircuitBreakersDropdown() {
           "Select Poles..."
         );
 
-      case 3:
+      case 2:
         return renderDropdown(
           "ICU (KA)",
           icuOptions[selectedType].map((i) => ({ id: i, value: i })),
@@ -684,7 +647,7 @@ function CircuitBreakersDropdown() {
           "Select ICU..."
         );
 
-      case 4:
+      case 3:
         return renderAccessories();
 
       default:
@@ -694,18 +657,28 @@ function CircuitBreakersDropdown() {
 
   return (
     <div className={styles.dropdown} ref={dropdownRef}>
-      <button className={styles.toggle} type="button" onClick={toggle}>
-        {/* ✅ FIX: wrap title so flex + ellipsis works properly */}
-        <span className={styles.toggleTitle}>
-          Circuit Breakers & Disconnects
-        </span>
-
-        {selectedType && (
-          <span className={styles.selectionBadge}>
-            {selectedType} {selectedRating && `- ${selectedRating}A`}
-          </span>
-        )}
-      </button>
+      <select
+        className={styles.toggle}
+        value={selectedType || ""}
+        onChange={(e) => {
+          const value = e.target.value;
+          if (value) {
+            setSelectedType(value);
+            setCurrentStep(0);
+            setOpen(true);
+          } else {
+            setSelectedType(null);
+            setOpen(false);
+          }
+        }}
+      >
+        <option value="">Select CircuitBreakers...</option>
+        {typeOptions.map((option) => (
+          <option key={option.id} value={option.value}>
+            {option.value}
+          </option>
+        ))}
+      </select>
 
       {open && (
         <Modal title="Circuit Breakers & Disconnects" onClose={closeMainModal}>
@@ -727,7 +700,7 @@ function CircuitBreakersDropdown() {
               <div
                 key={v}
                 className={`${styles.voltageCard} ${
-                  selectedShuntVoltage === v ? styles.selectedVoltage : ""
+                  selectedShuntVoltage === v ? styles.selectedVoltageCard : ""
                 }`}
                 onClick={() => {
                   setSelectedShuntVoltage(v);
@@ -752,7 +725,7 @@ function CircuitBreakersDropdown() {
               <div
                 key={v}
                 className={`${styles.voltageCard} ${
-                  selectedUnderVoltage === v ? styles.selectedVoltage : ""
+                  selectedUnderVoltage === v ? styles.selectedVoltageCard : ""
                 }`}
                 onClick={() => {
                   setSelectedUnderVoltage(v);

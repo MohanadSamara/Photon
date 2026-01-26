@@ -8,9 +8,9 @@
 }
 
 .toggle {
-  background: #111827;
-  color: #ffffff;
-  border: none;
+  background: #000000 !important;
+  color: #ffffff !important;   /* ✅ FIX */
+  border: 1px solid #d1d5db !important;
   border-radius: 10px;
   padding: 10px 18px;
   cursor: pointer;
@@ -18,8 +18,9 @@
   font-weight: 600;
 }
 
+
 .menu {
-  position: absolute;
+  position: relative;
   top: 110%;
   left: 0;
   background: #111827;
@@ -43,19 +44,26 @@
 }
 
 /* ===========================
-   MODAL GRID ✅ FIXED
+   ✅ MODAL GRID (FIXED RESPONSIVE)
 =========================== */
 
+/* ✅ IMPORTANT:
+   no fit-content, no fixed 300px columns
+   always fit modal width
+*/
 .modalGrid {
   display: grid;
-  grid-template-columns: repeat(3, 300px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+
   padding: 18px;
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
+
   justify-content: center;
   align-items: start;
+  box-sizing: border-box;
 }
 
 /* enforce clean text */
@@ -66,15 +74,21 @@
 }
 
 .groupBox {
-  border: 1px solid #e5e7eb;
+  border: 1px solid #020711;
   background: #ffffff;
   border-radius: 18px;
   padding: 22px;
+
   min-height: 200px;
-  width: 300px;
-  max-width: 300px;
-  justify-self: center;
+
+  /* ✅ FIX: don’t force fixed 300px */
+  width: 100%;
+  max-width: 100%;
+
+  justify-self: stretch;
   box-sizing: border-box;
+
+  overflow: hidden;
 }
 
 .groupTitle {
@@ -86,7 +100,7 @@
   margin-bottom: 18px;
 }
 
-/* ✅ subtitle inside TYPE */
+/* subtitle inside TYPE */
 .subTitle {
   margin: 16px 0 10px;
   font-size: 12px;
@@ -103,6 +117,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* pill */
@@ -110,8 +126,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
+  border: 1px solid #01050a;
+  background: #080000;
   border-radius: 999px;
   padding: 12px 18px;
   cursor: pointer;
@@ -131,7 +147,7 @@
   accent-color: #111827;
 }
 
-/* ✅ TYPE / MODEL GRID */
+/* TYPE / MODEL GRID */
 .modelsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -148,7 +164,7 @@
   font-weight: 700;
 
   padding: 10px 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #1b2028;
   border-radius: 999px;
   background: #ffffff;
 
@@ -157,6 +173,10 @@
 
   width: 100%;
   box-sizing: border-box;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .modelItem:hover {
@@ -215,24 +235,45 @@
 .select {
   height: 46px;
   padding: 0 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d1d5db !important;
   border-radius: 14px;
   font-size: 15px;
-  background: #ffffff;
+  background: #111827 !important;
   cursor: pointer;
-  min-width: 200px;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
   outline: none;
   box-sizing: border-box;
+  color: #ffffff !important;
 }
 
 .select:focus {
   border-color: #9ca3af;
 }
 
-/* responsive */
+.select option {
+  background: #111827;
+  color: #ffffff;
+}
+
+.modalGrid,
+.modalGrid * {
+  color: #111827 !important;
+}
+
+/* ensure groupBox header text isn't clipped */
+.groupTitle {
+  position: relative;
+  z-index: 3;
+}
+
+/* ✅ responsive */
 @media (max-width: 1200px) {
   .modalGrid {
-    grid-template-columns: repeat(2, 300px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -240,10 +281,30 @@
   .modalGrid {
     grid-template-columns: 1fr;
     width: 100%;
+    padding: 12px;
   }
+}
 
-  .groupBox {
-    width: 100%;
-    max-width: 420px;
-  }
+/* Finish Button */
+.finishButtonContainer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.finishButton {
+  background: #111827;
+  color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.finishButton:hover {
+  background: #1f2937;
 }

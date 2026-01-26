@@ -1,13 +1,105 @@
-/* Header.module.css */
+/* ================= HEADER ================= */
 .header {
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: linear-gradient(90deg, #061a2b, #0b2a3f);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   padding: 0 5%;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 50;
+  overflow: visible;
 }
 
+/* ================= PRODUCTS BAR ================= */
+.productsBar {
+  width: 100%;
+  background: linear-gradient(90deg, #061a2b, #0b2a3f);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 0;
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+}
+
+/* ================= PRODUCTS BAR INNER (ONE ROW) ================= */
+.productsBarInner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-wrap: nowrap;              /* ✅ one row */
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  overflow-x: auto;               /* ✅ mobile scroll */
+  overflow-y: visible;            /* ✅ dropdown visible */
+  scrollbar-width: none;          /* Firefox */
+
+  padding: 6px 14px;
+  box-sizing: border-box;
+}
+
+.productsBarInner::-webkit-scrollbar {
+  display: none;                  /* Chrome */
+}
+
+/* ================= MENU ITEMS ================= */
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+
+  cursor: pointer;
+  transition: 0.25s ease;
+
+  flex: 0 0 auto;                 /* ✅ fixed width */
+  white-space: nowrap;            /* ✅ no text wrap */
+  overflow: visible;
+}
+
+.menuItem:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* ================= WIDE ITEMS ================= */
+.menuItemWide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  background: transparent;
+  border: none;
+
+  flex: 0 0 auto;                 /* ✅ fixed */
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* ================= DROPDOWN FIX ================= */
+.dropdown,
+.dropdownMenu,
+.dropdownContent {
+  position: absolute;
+  top: calc(100% + 10px);
+  z-index: 9999;                  /* ✅ above header */
+}
+
+/* ================= NAV ================= */
 .nav {
   display: flex;
   align-items: center;
@@ -31,7 +123,6 @@
 
 .navLinks {
   display: flex;
-  list-style: none;
   flex-wrap: wrap;
 }
 
@@ -51,14 +142,11 @@
   transform: translateY(-2px);
 }
 
+/* ================= ACTIONS ================= */
 .navActions {
   display: flex;
   align-items: center;
   gap: 15px;
-}
-
-.searchBox {
-  position: relative;
 }
 
 .searchBox textarea {
@@ -69,28 +157,11 @@
   border-radius: 20px;
   background-color: rgba(255, 255, 255, 0.9);
   font-size: 14px;
-  transition: all 0.3s ease;
   resize: none;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.searchBox textarea:focus {
-  width: 220px;
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
-}
-
-.searchBox i {
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #666;
 }
 
 .actionBtn {
   background: rgba(255, 255, 255, 0.2);
-  border: none;
   color: white;
   width: 40px;
   height: 40px;
@@ -99,93 +170,33 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
 }
 
-.actionBtn:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: scale(1.1);
-}
-
-.currency {
+.currency,
+.language {
   color: white;
   font-size: 14px;
   padding: 8px 15px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 20px;
-  
-}
-
-.language {
-  color: white;
-  font-weight: bold;
-  padding: 8px 15px;
   background: rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  display: inline-block;
+  border-radius: 20px;
 }
 
-.language:hover {
-  background: rgba(255, 255, 255, 0.3);
+/* ================= RESPONSIVE ================= */
+@media (min-width: 768px) {
+  .productsBarInner {
+    overflow-x: visible;          /* ✅ desktop: no scroll */
+  }
 }
 
-.mobileMenu {
-  display: none;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-}
-
-/* Responsive Design */
 @media (max-width: 992px) {
   .navLinks {
     display: none;
   }
-  
-  .mobileMenu {
-    display: block;
-  }
-  
-  .navActions {
-    gap: 10px;
-  }
-  
-  .searchBox textarea {
-    width: 150px;
-  }
-  
-  .searchBox textarea:focus {
-    width: 180px;
-  }
 }
 
-@media (max-width: 768px) {
-  .nav {
-    flex-direction: column;
-    gap: 15px;
-  }
-  
-  .navActions {
-    width: 100%;
-    justify-content: space-between;
-  }
-  
-  .searchBox {
-    flex-grow: 1;
-    margin: 0 10px;
-  }
-  
-  .searchBox textarea {
-    width: 100%;
-  }
-  
-  .searchBox textarea:focus {
-    width: 100%;
+@media (max-width: 700px) {
+  .productsBarInner {
+    justify-content: flex-start;
+    padding-left: 12px;
   }
 }
