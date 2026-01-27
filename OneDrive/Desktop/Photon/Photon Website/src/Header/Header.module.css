@@ -1,102 +1,11 @@
-/* ================= HEADER ================= */
+/* ================= ROOT HEADER ================= */
 .header {
   background: linear-gradient(90deg, #061a2b, #0b2a3f);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  padding: 0 5%;
   position: sticky;
   top: 0;
-  z-index: 50;
-  overflow: visible;
-}
-
-/* ================= PRODUCTS BAR ================= */
-.productsBar {
-  width: 100%;
-  background: linear-gradient(90deg, #061a2b, #0b2a3f);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 8px 0;
-  position: relative;
-  z-index: 20;
-  overflow: visible;
-}
-
-/* ================= PRODUCTS BAR INNER (ONE ROW) ================= */
-.productsBarInner {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-
-  display: flex;
-  flex-wrap: nowrap;              /* ✅ one row */
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-
-  overflow-x: auto;               /* ✅ mobile scroll */
-  overflow-y: visible;            /* ✅ dropdown visible */
-  scrollbar-width: none;          /* Firefox */
-
-  padding: 6px 14px;
-  box-sizing: border-box;
-}
-
-.productsBarInner::-webkit-scrollbar {
-  display: none;                  /* Chrome */
-}
-
-/* ================= MENU ITEMS ================= */
-.menuItem {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #fff;
-  font-size: 13px;
-  font-weight: 500;
-
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(6px);
-
-  cursor: pointer;
-  transition: 0.25s ease;
-
-  flex: 0 0 auto;                 /* ✅ fixed width */
-  white-space: nowrap;            /* ✅ no text wrap */
-  overflow: visible;
-}
-
-.menuItem:hover {
-  background: rgba(255, 255, 255, 0.18);
-  transform: translateY(-1px);
-}
-
-/* ================= WIDE ITEMS ================= */
-.menuItemWide {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-  background: transparent;
-  border: none;
-
-  flex: 0 0 auto;                 /* ✅ fixed */
-  white-space: nowrap;
-  overflow: visible;
-}
-
-/* ================= DROPDOWN FIX ================= */
-.dropdown,
-.dropdownMenu,
-.dropdownContent {
-  position: absolute;
-  top: calc(100% + 10px);
-  z-index: 9999;                  /* ✅ above header */
+  z-index: 100;
+  padding: 0 1.5%;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
 }
 
 /* ================= NAV ================= */
@@ -104,99 +13,226 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 0;
-  flex-wrap: wrap;
+  height: 44px;
+  gap: 10px;
 }
 
+/* ================= LOGO ================= */
 .logo {
   display: flex;
   align-items: center;
-  color: white;
-  font-size: 24px;
-  font-weight: bold;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.logo i {
-  margin-left: 10px;
-  font-size: 28px;
+.logo img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  padding: 2px;
+  background: transparent;
 }
 
+/* ================= SEARCH ================= */
+.searchBox {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.searchBox textarea {
+  width: 210px;
+  height: 32px;
+  padding: 6px 14px 6px 34px;
+  border: none;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  resize: none;
+  outline: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.searchBox textarea::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.searchBox textarea:focus {
+  background-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 2px rgba(77, 163, 255, 0.35);
+}
+
+/* Optional search icon */
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ================= NAV LINKS ================= */
 .navLinks {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
 }
 
 .navLinks a {
+  color: #ffffff;
   text-decoration: none;
-  color: white;
+  font-size: 13.5px;
   font-weight: 500;
-  padding: 10px 15px;
-  margin: 0 5px;
-  transition: all 0.3s ease;
-  border-radius: 4px;
-  font-size: 16px;
+  padding: 5px 8px;
+  border-radius: 2px;
+  opacity: 0.9;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
 .navLinks a:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.07);
+  opacity: 1;
 }
 
 /* ================= ACTIONS ================= */
 .navActions {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-.searchBox textarea {
-  width: 180px;
-  height: 40px;
-  padding: 10px 40px 10px 15px;
-  border: none;
-  border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.9);
-  font-size: 14px;
-  resize: none;
+.navActions a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 8px;
+  border-radius: 2px;
+  opacity: 0.85;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
+.navActions a:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  opacity: 1;
+}
+
+/* Icon-style buttons (Cart / Account) */
 .actionBtn {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  border-radius: 3px;
+  font-size: 14px;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-.currency,
-.language {
-  color: white;
-  font-size: 14px;
-  padding: 8px 15px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
+.actionBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+/* ================= PRODUCTS BAR ================= */
+.productsBar {
+  background: linear-gradient(90deg, #051525, #081d33);
+  height: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ================= PRODUCTS BAR INNER ================= */
+.productsBarInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 6px;
+  padding: 0 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.productsBarInner::-webkit-scrollbar {
+  display: none;
+}
+
+/* ================= MENU ITEMS ================= */
+.menuItem,
+.menuItemWide {
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 3px 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 2px;
+  border-bottom: 2px solid transparent;
+  opacity: 0.85;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.menuItem:hover,
+.menuItemWide:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: #4da3ff;
+  opacity: 1;
+}
+
+/* ================= DROPDOWN SAFETY ================= */
+.dropdown,
+.dropdownMenu,
+.dropdownContent {
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 9999;
 }
 
 /* ================= RESPONSIVE ================= */
-@media (min-width: 768px) {
-  .productsBarInner {
-    overflow-x: visible;          /* ✅ desktop: no scroll */
-  }
-}
-
 @media (max-width: 992px) {
   .navLinks {
     display: none;
   }
 }
 
-@media (max-width: 700px) {
-  .productsBarInner {
-    justify-content: flex-start;
-    padding-left: 12px;
+@media (max-width: 768px) {
+  .searchBox textarea {
+    width: 140px;
+    height: 30px;
+    font-size: 12.5px;
+  }
+
+  .logo span {
+    display: none;
+  }
+
+  .logo img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav {
+    height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navActions a:not(.actionBtn) {
+    display: none;
+  }
+
+  .searchBox textarea {
+    width: 100px;
   }
 }

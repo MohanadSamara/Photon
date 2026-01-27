@@ -1,36 +1,32 @@
-/* Wrapper does nothing visually */
 .wrapper {
-  width: 100%;
+  position: relative;
+  display: inline-block;
 }
 
-/* REMOVE the outer box completely */
-.wrapper button {
-  background: transparent;
-  border: none;
-  padding: 0;
-  height: auto;
-  box-shadow: none;
-}
-
-/* Dropdown list container */
+/* Menu positioning */
 .wrapper ul {
-  margin-top: 6px;
-  background: #a0b6c7;
-  border-radius: 8px;
-  padding: 4px 0;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 6px 0;
+  margin: 0;
+  min-width: 200px;
+  list-style: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
 }
 
-/* Items */
-.item {
-  padding: 8px 14px;
+/* Menu items */
+.wrapper ul li {
+  padding: 8px 16px;
+  cursor: pointer;
+  color: #111827;
   font-size: 14px;
-  color: #ffffff;
+  font-weight: 500;
 }
 
-.item:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.active {
-  background: rgba(255, 255, 255, 0.15);
+.wrapper ul li:hover {
+  background: #f3f4f6;
 }

@@ -1,342 +1,102 @@
-.motorController {
-  position: relative;   /* 🔑 anchor point */
-  display: inline-block;
-  width: 100%;
-}
-
-/* second level dropdown (Contactors) */
-.subMenu {
-  position: absolute;
-  top: 0;              /* Align with top of parent */
-  left: 100%;          /* Position to the RIGHT of parent */
-  margin-left: 6px;    /* Small gap between menus */
-
-  z-index: 10000;
-
-  /* visual polish */
-  background: transparent;
-}
-
-/* Hide menus when module opens */
-.motorController.menus-hidden .subMenu {
-  display: none;
-}
-/* ===========================
-   DROPDOWN
-=========================== */
-
-.dropdown {
+/* =========================
+   ROOT - Wrapper for the dropdown
+========================= */
+.wrapper {
   position: relative;
   display: inline-block;
-}
-
-.toggle {
-  background: #000000 !important;
-  color: #ffffff !important;   /* ✅ FIX */
-  border: 1px solid #d1d5db !important;
-  border-radius: 10px;
-  padding: 10px 18px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
+  width: auto;
+  z-index: 1000;
 }
 
 
-.menu {
-  position: relative;
-  top: 110%;
-  left: 0;
-  background: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  padding: 8px 0;
-  min-width: 240px;
-  z-index: 9999;
-}
-
-.menuItem {
-  padding: 10px 14px;
-  cursor: pointer;
-  color: #ffffff;
-  font-size: 14px;
-  transition: 0.2s;
-}
-
-.menuItem:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* ===========================
-   ✅ MODAL GRID (FIXED RESPONSIVE)
-=========================== */
-
-/* ✅ IMPORTANT:
-   no fit-content, no fixed 300px columns
-   always fit modal width
-*/
+/* =========================
+   MODAL GRID
+========================= */
 .modalGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-
   padding: 18px;
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-
-  justify-content: center;
-  align-items: start;
-  box-sizing: border-box;
-}
-
-/* enforce clean text */
-.modalGrid,
-.modalGrid * {
-  color: #111827 !important;
-  font-family: inherit;
 }
 
 .groupBox {
-  border: 1px solid #020711;
   background: #ffffff;
-  border-radius: 18px;
-  padding: 22px;
-
-  min-height: 200px;
-
-  /* ✅ FIX: don’t force fixed 300px */
-  width: 100%;
-  max-width: 100%;
-
-  justify-self: stretch;
-  box-sizing: border-box;
-
-  overflow: hidden;
+  border-radius: 16px;
+  padding: 20px;
 }
 
 .groupTitle {
+  text-align: center;
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  text-align: center;
-  margin-bottom: 18px;
 }
 
-/* subtitle inside TYPE */
-.subTitle {
-  margin: 16px 0 10px;
-  font-size: 12px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.8;
-  text-align: center;
-}
-
-/* row chips */
-.chipsRow {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* pill */
-/* pill */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-
-  border: 1px solid #d1d5db;
-  background: #ffffff;              /* ✅ light */
-  color: #111827;                   /* ✅ readable */
-
-  border-radius: 999px;
-  padding: 12px 18px;
-  cursor: pointer;
-  user-select: none;
-
-  font-size: 15px;
-  font-weight: 600;
-
-  transition: 0.2s ease;
-}
-
-.chip:hover {
-  background: #f9fafb;
-  border-color: #9ca3af;
-}
-
-
-.chip input {
-  width: 18px;
-  height: 18px;
-  accent-color: #111827;
-}
-
-/* TYPE / MODEL GRID */
+/* =========================
+    FORM ELEMENTS
+========================= */
 .modelsGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  justify-items: stretch;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .modelItem {
   display: flex;
   align-items: center;
-  gap: 10px;
-
-  font-size: 14px;
-  font-weight: 700;
-
-  padding: 10px 14px;
-  border: 1px solid #1b2028;
-  border-radius: 999px;
-  background: #0f0101;
-
+  gap: 6px;
+  font-size: 12px;
   cursor: pointer;
-  user-select: none;
+}
 
+.subTitle {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #e5e7eb;
+}
+
+.select {
   width: 100%;
-  box-sizing: border-box;
-
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 6px;
 }
 
-.modelItem:hover {
-  border-color: #9ca3af;
-  background: #f9fafb;
-}
-
-.modelItem input {
-  width: 18px;
-  height: 18px;
-  accent-color: #111827;
-}
-
-/* inputs */
 .input {
   width: 100%;
-  height: 46px;
-  padding: 0 16px;
+  padding: 8px;
   border: 1px solid #d1d5db;
-  border-radius: 14px;
-  font-size: 15px;
-  background: #ffffff;
-  outline: none;
-  box-sizing: border-box;
-}
-
-.input:focus {
-  border-color: #9ca3af;
-}
-
-.input::placeholder {
-  color: #9ca3af !important;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 6px;
 }
 
 .inputSmall {
-  width: 90px;
-  height: 46px;
-  padding: 0 14px;
+  width: 48%;
+  padding: 6px;
   border: 1px solid #d1d5db;
-  border-radius: 14px;
-  font-size: 15px;
-  background: #ffffff;
-  outline: none;
-  box-sizing: border-box;
+  border-radius: 4px;
+  font-size: 12px;
 }
-
-.inputSmall:focus {
-  border-color: #9ca3af;
-}
-
-.inputSmall::placeholder {
-  color: #9ca3af !important;
-}
-
-/* select */
-.select {
-  height: 46px;
-  padding: 0 14px;
-  border: 1px solid #d1d5db !important;
-  border-radius: 14px;
-  font-size: 15px;
-  background: #111827 !important;
-  cursor: pointer;
-
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-
-  outline: none;
-  box-sizing: border-box;
-  color: #ffffff !important;
-}
-
-.select:focus {
-  border-color: #9ca3af;
-}
-
-.select option {
-  background: #111827;
-  color: #ffffff;
-}
-
-.modalGrid,
-.modalGrid * {
-  color: #111827 !important;
-}
-
-/* ensure groupBox header text isn't clipped */
-.groupTitle {
-  position: relative;
-  z-index: 3;
-}
-
-/* ✅ responsive */
-@media (max-width: 1200px) {
-  .modalGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .modalGrid {
-    grid-template-columns: 1fr;
-    width: 100%;
-    padding: 12px;
-  }
-}
-
-/* Finish Button */
-.finishButtonContainer {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
-}
-
-.finishButton {
-  background: #111827;
-  color: #ffffff;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  padding: 12px 24px;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.finishButton:hover {
-  background: #f9f9fb;
-}
-

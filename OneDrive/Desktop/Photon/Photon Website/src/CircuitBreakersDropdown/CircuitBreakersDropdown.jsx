@@ -657,8 +657,9 @@ function CircuitBreakersDropdown() {
 
   return (
     <div className={styles.dropdown} ref={dropdownRef}>
+      {/* Text-only styled select trigger */}
       <select
-        className={styles.toggle}
+        className={styles.triggerSelect}
         value={selectedType || ""}
         onChange={(e) => {
           const value = e.target.value;
@@ -672,7 +673,7 @@ function CircuitBreakersDropdown() {
           }
         }}
       >
-        <option value="">Select CircuitBreakers...</option>
+        <option value="">Circuit Breakers</option>
         {typeOptions.map((option) => (
           <option key={option.id} value={option.value}>
             {option.value}

@@ -4,10 +4,49 @@
   box-sizing: border-box;
 }
 
-/* ===========================
-   TYPE SELECT BUTTONS
-=========================== */
+/* =========================
+   TRIGGER SELECT (Text-Only Look)
+========================= */
+.triggerSelect {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  font-family: inherit;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
 
+.triggerSelect:hover {
+  opacity: 0.85;
+}
+
+.triggerSelect option {
+  background: #ffffff;
+  color: #111827;
+  padding: 8px;
+}
+
+/* =========================
+   TYPE SELECT (Hidden UI, for state only)
+========================= */
+.typeSelect {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+/* =========================
+   TYPE TITLE (when modal is open)
+========================= */
 .typeTitle {
   text-align: center;
   font-weight: 800;
@@ -504,6 +543,9 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
 .toggleTitle {

@@ -1,15 +1,11 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Dropdown from "../DropDownMenu/DropDownMenu";
-import Contactors from "../ContactorsDropdown/Contactors";
 import Modal from "../Modal/Modal";
 import styles from "./MotorController.module.css";
 
 function MotorController() {
-  const [showContactors, setShowContactors] = useState(false);
-  const [closeSignal, setCloseSignal] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedType, setSelectedType] = useState(null);
-  const containerRef = useRef(null);
 
   // Modal form state
   const [selectedMiniType, setSelectedMiniType] = useState(null);
@@ -28,7 +24,15 @@ function MotorController() {
   const [mechanicalNo, setMechanicalNo] = useState(false);
 
   const items = [
-    { id: 1, value: "Contactors" },
+    {
+      id: 1,
+      value: "Contactors",
+      children: [
+        { id: 11, label: "Standard Contactors" },
+        { id: 12, label: "Mini Contactors" },
+        { id: 13, label: "Installation Contactors" },
+      ],
+    },
     { id: 2, value: "Overload Relays" },
     { id: 3, value: "PLC" },
     { id: 4, value: "Pilot Devices" },
@@ -36,33 +40,13 @@ function MotorController() {
   ];
 
   const handleSelect = (item) => {
-    if (item.value === "Contactors") {
-      setShowContactors(true);
-    } else {
-      setShowContactors(false);
-      setCloseSignal((prev) => prev + 1);
-    }
-  };
-
-  const handleClose = (type) => {
-    if (type === 'open') {
-      // Close the main dropdown
-      setCloseSignal((prev) => prev + 1);
-    } else if (type === 'close') {
-      // Keep menus closed when modal closes
-      setShowContactors(false);
-    } else {
-      // Dropdown is closing (onClose event without type param)
-      setShowContactors(false);
-    }
-  };
-
-  const handleContactorClick = (type) => {
-    // Open the module and close menus
-    setSelectedType(type);
+    setSelectedType({ label: item.value });
     setModalOpen(true);
-    setShowContactors(false);
-    setCloseSignal((prev) => prev + 1);
+  };
+
+  const handleSubItemSelect = (parentItem, childItem) => {
+    setSelectedType(childItem);
+    setModalOpen(true);
   };
 
   const closeModal = () => {
@@ -95,7 +79,7 @@ function MotorController() {
   // Modal tabs with full content
   const getModalTabs = () => {
     if (!selectedType) return [];
-    
+
     return [
       {
         label: "Select",
@@ -368,29 +352,17 @@ function MotorController() {
   };
 
   return (
-    <div className={styles.motorController} ref={containerRef}>
+    <div className={styles.wrapper}>
       <Dropdown
         tile="Motor Controllers"
         items={items}
         onSelect={handleSelect}
-        onClose={handleClose}
-        forceClose={closeSignal}
-        closeOnSelect={false}
+        onSubSelect={handleSubItemSelect}
       />
-
-      {showContactors && (
-        <div className={styles.subMenu} data-submenu="true">
-          <Contactors 
-            onModalOpen={handleClose} 
-            isSubMenu={true}
-            onOpenModule={handleContactorClick}
-          />
-        </div>
-      )}
 
       {modalOpen && (
         <Modal
-          title={selectedType?.label || "Contactors"}
+          title={selectedType?.label || "Motor Controllers"}
           onClose={closeModal}
           tabs={getModalTabs()}
         />

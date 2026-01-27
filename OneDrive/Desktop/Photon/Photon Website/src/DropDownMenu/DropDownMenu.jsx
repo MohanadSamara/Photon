@@ -1,7 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import styles from "./DropDownMenu.module.css";
 
-function Dropdown({ tile, items, onSubSelect, onSelect, onClose, closeOnSelect = true, forceClose }) {
+function Dropdown({
+  tile,
+  items,
+  onSubSelect,
+  onSelect,
+  onClose,
+  closeOnSelect = true,
+  forceClose
+}) {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -13,9 +21,9 @@ function Dropdown({ tile, items, onSubSelect, onSelect, onClose, closeOnSelect =
 
   useEffect(() => {
     const close = (e) => {
-      // Check if click is outside dropdown AND outside the submenu element
       const subMenu = document.querySelector('[data-submenu="true"]');
-      const isInsideDropdown = dropdownRef.current && dropdownRef.current.contains(e.target);
+      const isInsideDropdown =
+        dropdownRef.current && dropdownRef.current.contains(e.target);
       const isInsideSubMenu = subMenu && subMenu.contains(e.target);
 
       if (!isInsideDropdown && !isInsideSubMenu) {
@@ -23,24 +31,49 @@ function Dropdown({ tile, items, onSubSelect, onSelect, onClose, closeOnSelect =
         if (onClose) onClose();
       }
     };
+
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
   }, [onClose]);
 
   return (
     <div className={styles.dropdown} ref={dropdownRef}>
-      <button className={styles.toggle} onClick={() => { const newOpen = !open; setOpen(newOpen); if (onClose) onClose(); }}>
+      {/* TEXT-ONLY TOGGLE */}
+      <button
+        className={styles.toggle}
+        onClick={() => {
+          const newOpen = !open;
+          setOpen(newOpen);
+          if (onClose) onClose();
+        }}
+        aria-haspopup="menu"
+        aria-expanded={open}
+      >
         <p>{tile}</p>
+        {/* arrow kept for logic safety but hidden via CSS */}
         <span>▼</span>
       </button>
 
       {open && (
         <ul className={styles.list}>
           {items.map((item) => (
-            <li key={item.id} className={styles.parentItem} onClick={!item.children ? () => { onSelect && onSelect(item); if (closeOnSelect) setOpen(false); } : undefined}>
+            <li
+              key={item.id}
+              className={styles.parentItem}
+              onClick={
+                !item.children
+                  ? () => {
+                      onSelect && onSelect(item);
+                      if (closeOnSelect) setOpen(false);
+                    }
+                  : undefined
+              }
+            >
               <div className={styles.parentRow}>
                 {item.value}
-                {item.children && <span className={styles.arrow}>▶</span>}
+                {item.children && (
+                  <span className={styles.arrow}>▶</span>
+                )}
               </div>
 
               {item.children && (
@@ -67,4 +100,3 @@ function Dropdown({ tile, items, onSubSelect, onSelect, onClose, closeOnSelect =
 }
 
 export default Dropdown;
-

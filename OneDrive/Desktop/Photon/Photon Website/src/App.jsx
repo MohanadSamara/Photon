@@ -4,11 +4,7 @@ import EatonDetails from './EatonDetails';
 import RosiDetails from './RosiDetails';
 import About from './About Us/About';
 import AutomationSolutions from './AutomationSolutions/AutomationSolutions';
-import Accessories from './Accessories/Accessories';
-import ActivePower from './ActivePower/ActivePower';
-import AcCurrent from './AcCurrent/AcCurrent';
-import AcVoltage from './AcVoltage/AcVoltage';
-import AlarmAnnunciators from './AlarmAnnunciators/AlarmAnnunciators';
+import Accessories from './AccessoriesMenu/Accessories';
 import EatonProducts from './EatonProducts/EatonProducts';
 import MultitekProducts from './MultitekProducts/MultitekProducts';
 import GICProducts from './GICProducts/GICProducts';
@@ -25,10 +21,6 @@ function App() {
            <Route path="/about" element={<About />} />
            <Route path="/automation-solutions" element={<AutomationSolutions />} />
            <Route path="/accessories" element={<Accessories />} />
-           <Route path="/active-power" element={<ActivePower />} />
-           <Route path="/ac-current" element={<AcCurrent />} />
-           <Route path="/ac-voltage" element={<AcVoltage />} />
-           <Route path="/alarm-annunciators" element={<AlarmAnnunciators />} />
            <Route path="/eaton-products" element={<EatonProducts />} />
            <Route path="/multitek-products" element={<MultitekProducts />} />
            <Route path="/gic-products" element={<GICProducts />} />
